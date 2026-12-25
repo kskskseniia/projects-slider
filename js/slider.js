@@ -27,6 +27,13 @@ const projects = [
     }
 ];
 
+// Предварительная загрузка изображений (для GitHub Pages)
+
+projects.forEach((project) => {
+    const img = new Image();
+    img.src = project.image;
+});
+
 // Элементы слайдера
 
 const slider = document.querySelector(".slider");
