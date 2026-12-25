@@ -59,11 +59,17 @@ function showSlide(index) {
     });
 
     links.forEach((link, i) => {
-        link.classList.toggle("slider__link--active", i === currentIndex);
+        const isActive = i === currentIndex;
+
+        link.classList.toggle("slider__link--active", isActive);
+        link.setAttribute("aria-current", isActive);
     });
 
     dots.forEach((dot, i) => {
-        dot.classList.toggle("slider__dot--active", i === currentIndex);
+        const isActive = i === currentIndex;
+
+        dot.classList.toggle("slider__dot--active", isActive);
+        dot.setAttribute("aria-current", isActive);
     });
 }
 
